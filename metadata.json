@@ -1,0 +1,6 @@
+{
+  "name": "Quantumbless",
+  "description": "Персональный квантовый генератор: квантовые коды, нейромодуляция Hemi-Sync, резонатор поля с системой достижений, социальная лента когерентности и матрица судьбы.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

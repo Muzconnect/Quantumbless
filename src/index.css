@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "./styles/quantumbless.css";
+
+/* GLOBAL CSS RESET FOR CONTAINER BOUNDARY & OVERFLOW PROTECTION */
+.app-root,
+#quantumApp {
+  max-width: 100%;
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
+main,
+#mainContent {
+  max-width: 100%;
+  overflow-x: hidden;
+  width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+}
+
+/* Strictly enforce break-words and hyphens-auto on all text-heavy modules */
+section,
+article,
+.sec,
+.term-frame,
+.term-left,
+.term-right,
+.term-log,
+.term-name,
+.term-tag,
+.card,
+.panel,
+.modal-panel,
+.tip-panel,
+.keys-panel,
+.consent-panel,
+.info-panel,
+.wis-card,
+.wis-text,
+.res-aff,
+.text-heavy-module,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+blockquote,
+li,
+td,
+th {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+}
+
+/* QUANTUM ADAPTIVE THEME & TYPOGRAPHY ENGINE */
+html, body {
+  transition: background 0.8s ease-in-out, color 0.5s ease-in-out;
+}
+
+button, [role="button"], a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 640px) {
+  .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl, .max-w-3xl, .max-w-2xl, .max-w-xl {
+    max-width: 100% !important;
+  }
+}
+
+.font-quantum-heading {
+  font-family: var(--font-display, var(--font-sacred, sans-serif)) !important;
+  letter-spacing: -0.02em;
+}
+
+.font-quantum-sacred {
+  font-family: var(--font-sacred, serif) !important;
+  letter-spacing: 0.04em;
+}
+
+.font-quantum-display {
+  font-family: var(--font-display, sans-serif) !important;
+}
