@@ -193,20 +193,61 @@ export const QuantumCommunity: React.FC = () => {
     }
   };
 
+  const buildLocalCollectiveSynthesis = (): CollectiveSynthesis => {
+    const topPost = posts[0];
+    const hasMac = posts.some(p => p.type === 'mac_card');
+    const hasGratitude = posts.some(p => p.type === 'gratitude');
+
+    if (hasMac && topPost?.macCardInfo) {
+      return {
+        collectiveInsight: `В поле доминирует запрос на интеграцию бессознательных архетипов. Карта «${topPost.macCardInfo.name}» отражает коллективное движение от иллюзий разделения к чистому видению сути.`,
+        dominantArchetype: `Проводник Мудрости (${topPost.macCardInfo.archetype || 'Ведический Архетип'})`,
+        collectiveAffirmation: '«Я смотрю сквозь зеркало иллюзий и вижу сияющую истину своего высшего Я.»',
+        resonanceRecommendation: 'Исследуйте сегодня теневые реакции без осуждения — они скрывают квантовый ресурс для рывка.',
+        isAiGenerated: false
+      };
+    }
+
+    if (hasGratitude) {
+      return {
+        collectiveInsight: 'Преобладающая частота сообщества смещается к безусловной признательности. Каждый квант блага, посеянный операторами, усиливает планетарную сеть когерентности.',
+        dominantArchetype: 'Хранитель Сада Благодарности',
+        collectiveAffirmation: '«Моё сердце открыто для изобилия Вселенной, и я щедро делюсь светом с миром.»',
+        resonanceRecommendation: 'Зафиксируйте 3 искренние благодарности за трудные жизненные уроки в своем Квантовом Дневнике.',
+        isAiGenerated: false
+      };
+    }
+
+    return {
+      collectiveInsight: 'Коллективное поле сейчас стабилизируется на частоте сердечного доверия и освобождения от избыточного контроля. Участники совершают квантовые прорывы через синхронизацию с естественным ритмом.',
+      dominantArchetype: 'Гармонизатор Сердечного Центра (Анахата)',
+      collectiveAffirmation: '«Мы едины в многообразии путей, и квантовое поле поддерживает эволюцию каждого из нас.»',
+      resonanceRecommendation: 'Сделайте 5-минутную практику пранаямы на частоте 528 Гц и пошлите мысленный квант блага всем живущим существам.',
+      isAiGenerated: false
+    };
+  };
+
   const fetchCollectiveSynthesis = async () => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
     try {
       setIsSynthesizing(true);
       const res = await fetch('/api/community/collective-synthesis', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' }
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal
       });
       if (res.ok) {
         const data = await res.json();
         setSynthesis(data);
+      } else {
+        setSynthesis(prev => prev || buildLocalCollectiveSynthesis());
       }
     } catch (err) {
-      console.error('Error fetching collective synthesis:', err);
+      console.warn('Could not fetch collective synthesis from server, using local fallback', err);
+      setSynthesis(prev => prev || buildLocalCollectiveSynthesis());
     } finally {
+      clearTimeout(timeoutId);
       setIsSynthesizing(false);
     }
   };
